@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="fr" class="flat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Festi Noël · Ton invitation</title>
+<meta name="description" content="Une enveloppe t’attend : touche le sceau doré pour découvrir ton invitation au Festi Noël, mercredi 23 décembre à 14h00.">
+<meta name="theme-color" content="#0b3320">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Festi Noël">
+<meta property="og:title" content="💌 Une enveloppe t’attend : Festi Noël">
+<meta property="og:description" content="Touche le sceau doré pour ouvrir ton invitation. Mercredi 23 décembre, 14h00.">
+<meta property="og:url" content="https://frances041.github.io/festi-noel/">
+<meta property="og:image" content="https://frances041.github.io/festi-noel/og.jpg">
+<meta property="og:image:secure_url" content="https://frances041.github.io/festi-noel/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Enveloppe rouge fermée par un sceau doré">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8C%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fn-script.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fn-serif.woff2" as="font" type="font/woff2" crossorigin>
+<script>!function(d,w){var r=d.documentElement,c=(w.operamini||/Opera Mini/i.test(navigator.userAgent))?"flat":"js";if(/[?&]og(&|=|$)/.test(location.search))c+=" og";try{if(localStorage.getItem("fn-muted")==="1")c+=" muted"}catch(e){}r.className=c}(document,window)</script>
+<style>
+@font-face{font-family:"FN Script";src:url(assets/fn-script.woff2) format("woff2");font-display:block}
+@font-face{font-family:"FN Serif";src:url(assets/fn-serif.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--gold:#d4af37;--gold2:#f3dc8a;--cream:#fff8e7;--io:cubic-bezier(.65,0,.35,1)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b3320}
+body{overflow:hidden;color:var(--cream);font:600 18px/1.3 "FN Serif",Georgia,"Times New Roman",serif;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.stage{position:fixed;top:0;right:0;bottom:0;left:0;overflow:hidden;background:#0b3320;background:radial-gradient(120% 90% at 50% 18%,#165b33,#0b3320)}
+.snow{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;pointer-events:none}
+.flake{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx,0px),calc(100vh + 30px),0)}}
+.wrap{position:absolute;z-index:1;left:12px;right:12px;top:12px;bottom:12px;top:calc(12px + env(safe-area-inset-top,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));margin:0}
+.title,.hint,.hit,.btn,.snd{-webkit-user-select:none;user-select:none}
+.title{position:absolute;left:0;right:0;bottom:var(--tb,70%);margin:0;text-align:center;font:400 var(--tfs,38px)/1.15 "FN Script","Snell Roundhand","Apple Chancery",cursive;color:var(--gold2);text-shadow:0 2px 12px rgba(0,0,0,.5);transition:opacity .45s,transform .45s}
+.notitle .title{display:none}
+.hint{position:absolute;left:0;right:0;top:var(--hy,70%);margin:0;text-align:center;transition:opacity .45s,transform .45s}
+.hint b,.hint small{display:block}
+.h1{font-size:19px;letter-spacing:.01em}
+.h2{margin-top:6px;font-size:15px;opacity:.78}
+.h3{display:none!important}
+.s1 .title,.s1 .hint{opacity:0;transform:translateY(10px)}
+
+/* Enveloppe : dos (doublure), rabat, poche avant. Pas de transform sur un parent commun,
+   pour que la carte puisse passer entre le dos et la poche. */
+.part{position:absolute;left:var(--ex);top:var(--ey);width:var(--ew);height:var(--eh);transition:transform .9s var(--io),opacity .5s}
+.part svg{display:block;width:100%;height:100%}
+.back{z-index:1;border-radius:7px;background-color:#0f4026;background-image:radial-gradient(rgba(212,175,55,.6) 1px,transparent 1.6px);background-size:var(--dot,9px) var(--dot,9px);box-shadow:0 26px 44px rgba(0,0,0,.45)}
+.pocket{z-index:4;border-radius:0 0 7px 7px;overflow:hidden}
+.fs{transition:opacity .25s linear .5s}
+.flap{z-index:5;height:calc(var(--eh) * .6);border-radius:7px 7px 0 0;overflow:hidden;transform-origin:50% 0;transform:translateY(0) perspective(800px) rotateX(0deg);transition:transform .7s var(--io),opacity .5s,z-index 0s linear .35s}
+.flap .inner{opacity:0;transition:opacity 0s linear .35s}
+.s1 .flap{z-index:2;transform:translateY(0) perspective(800px) rotateX(180deg)}
+.s1 .flap .inner{opacity:1}
+.s1 .fs{opacity:0;transition-delay:0s}
+.s3 .part{transform:translateY(var(--drop));opacity:0;transition:transform 1s var(--io),opacity .5s linear .4s}
+.s3 .flap{transform:translateY(var(--drop)) perspective(800px) rotateX(180deg)}
+
+/* La carte vit dans une fente qui coupe tout ce qui dépasse sous le bas de l'enveloppe.
+   La fente descend avec l'enveloppe, la carte compense : elle "sort" de la poche. */
+.slot{position:absolute;z-index:3;left:-40px;right:-40px;top:calc(var(--ey) + var(--eh) - 3000px);height:3000px;overflow:hidden;pointer-events:none;transition:transform 1s var(--io)}
+.s3 .slot{transform:translateY(var(--drop))}
+.card{position:absolute;left:40px;top:calc(3000px - var(--ey) - var(--eh));width:var(--cw,300px);transform-origin:0 0;transform:var(--c0);border:2px solid var(--gold);border-radius:10px;background:#7a0b1d;box-shadow:0 18px 44px rgba(0,0,0,.55);overflow:hidden;pointer-events:auto;transition:transform .7s var(--io),box-shadow .6s}
+.s2 .card{transform:var(--c1);transition:transform .85s cubic-bezier(.3,.75,.2,1),box-shadow .6s}
+.s3 .card{transform:var(--c2);transition:transform 1s var(--io),box-shadow .6s}
+.done .card{box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 28px rgba(212,175,55,.42)}
+.poster{line-height:0}
+.poster img{display:block;width:100%;height:auto}
+.poster img+img{margin-top:-0.7407%}
+
+.closing .part{transition:transform .7s var(--io),opacity .35s linear .1s}
+.closing .flap{transition:transform .7s var(--io),opacity .35s linear .1s,z-index 0s linear .35s}
+.closing .slot,.closing .card{transition:transform .7s var(--io)}
+
+.seal{position:absolute;z-index:6;left:calc(var(--ex) + var(--ew) / 2 - var(--sz) / 2);top:calc(var(--ey) + var(--eh) * .6 - var(--sz) / 2);width:var(--sz);height:var(--sz);border-radius:50%;display:flex;align-items:center;justify-content:center;background:#d4af37;background:radial-gradient(circle at 35% 30%,#fbe7a0,#d4af37 52%,#8a6812);box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.16),inset 0 -3px 6px rgba(0,0,0,.28);color:#6b1414;font:400 calc(var(--sz) * .58)/1 "FN Script",Georgia,serif;pointer-events:none;animation:pulse 1.8s ease-in-out infinite,sealin .5s ease-out}
+.seal span{display:block;transform:translate(3%,8%)}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@keyframes sealin{from{opacity:0}}
+.s1 .seal{animation:pop .5s ease-out forwards}
+@keyframes pop{0%{transform:scale(1)}25%{transform:scale(.86)}100%{transform:scale(1.8);opacity:0}}
+
+.hit{position:absolute;z-index:9;left:var(--ex);top:calc(var(--ey) - 12px);width:var(--ew);height:calc(var(--eh) + 24px);margin:0;padding:0;border:0;border-radius:12px;background:transparent;cursor:pointer;touch-action:manipulation}
+.hit:focus{outline:none}
+.hit:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.s1 .hit{visibility:hidden}
+
+.actions{position:absolute;z-index:10;left:0;right:0;top:var(--ay,90%);display:flex;justify-content:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .45s,transform .45s,visibility 0s linear .45s}
+.done .actions{opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .45s}
+.btn{margin:0 5px;padding:9px 18px;border:1px solid rgba(212,175,55,.75);border-radius:999px;background:rgba(0,0,0,.22);color:var(--cream);font:600 16px/1.1 "FN Serif",Georgia,serif;cursor:pointer;touch-action:manipulation}
+.btn:focus,.snd:focus{outline:none}
+.btn:focus-visible,.snd:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.snd{position:absolute;z-index:20;top:10px;top:calc(10px + env(safe-area-inset-top,0px));right:10px;width:42px;height:42px;margin:0;padding:0;border:1px solid rgba(212,175,55,.6);border-radius:50%;background:rgba(0,0,0,.22);color:var(--gold2);display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
+.snd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.snd .off,.muted .snd .on{display:none}
+.muted .snd .off{display:inline}
+
+.sp{position:absolute;z-index:8;left:0;top:0;width:var(--s,6px);height:var(--s,6px);margin:calc(var(--s,6px) / -2) 0 0 calc(var(--s,6px) / -2);border-radius:50%;background:#ffeaa8;box-shadow:0 0 6px 1px rgba(212,175,55,.9);pointer-events:none;animation:spark var(--d,.9s) cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes spark{from{transform:translate(var(--x0),var(--y0)) scale(1);opacity:1}to{transform:translate(var(--x1),var(--y1)) scale(.2);opacity:0}}
+
+.nt,.nt *{transition:none!important}
+
+/* Sans JavaScript ou navigateur proxy (Opera Mini) : l'invitation s'affiche directement. */
+.flat body{overflow:auto}
+.flat .stage{position:relative;min-height:100%;padding:16px 0 28px}
+.flat .wrap{position:relative;left:auto;right:auto;top:auto;bottom:auto;padding:0 12px}
+.flat .part,.flat .seal,.flat .hit,.flat .title,.flat .hint,.flat .actions,.flat .snd{display:none}
+.flat .slot{position:static;height:auto;overflow:visible}
+.flat .card{position:relative;left:auto;top:auto;transform:none;width:auto;max-width:440px;margin:0 auto}
+
+.og .snd,.og .actions{display:none}
+.og .h1,.og .h2{display:none!important}
+.og .h3{display:block!important;font-size:30px;letter-spacing:.02em}
+.og .seal{animation:none}
+
+@media (prefers-reduced-motion:reduce){.flake{display:none}.seal{animation:none}.wrap *{transition-duration:.25s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main class="wrap" id="wrap">
+<p class="title">Une invitation pour toi</p>
+<div class="part back" aria-hidden="true"></div>
+<div class="part flap" aria-hidden="true"><svg viewBox="0 0 100 37.2" preserveAspectRatio="none"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d23646"/><stop offset="1" stop-color="#a5192b"/></linearGradient><pattern id="dots" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#0f4026"/><circle cx="1.5" cy="1.5" r=".42" fill="#d4af37" fill-opacity=".6"/></pattern></defs><path d="M0 0H100L50 37.2z" fill="url(#gf)"/><path class="inner" d="M0 0H100L50 37.2z" fill="url(#dots)"/><path d="M0 0L50 37.2 100 0" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div>
+<div class="slot"><div class="card"><div class="poster" id="poster" role="img" aria-label="Invitation au Festi Noël : mercredi 23 décembre à 14h00, Campus des Grandes Écoles Européennes (Titi Garage). Plus d’informations au 6 86 31 57 69."><img src="assets/affiche-1.jpg" width="1080" height="152" data-y="0" alt="" decoding="async"><img src="assets/affiche-2.jpg" width="1080" height="232" data-y="144" alt="" decoding="async"><img src="assets/affiche-3.jpg" width="1080" height="664" data-y="368" alt="" decoding="async"><img src="assets/affiche-4.jpg" width="1080" height="304" data-y="1024" alt="" decoding="async"><img src="assets/affiche-5.jpg" width="1080" height="208" data-y="1320" alt="" decoding="async"></div></div></div>
+<div class="part pocket" aria-hidden="true"><svg viewBox="0 0 100 62" preserveAspectRatio="none"><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a1120"/><stop offset="1" stop-color="#a8182a"/></linearGradient><linearGradient id="gr" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#83101e"/><stop offset="1" stop-color="#a1172a"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c62637"/><stop offset="1" stop-color="#981424"/></linearGradient></defs><path d="M0 0L50 36 100 0V62H0z" fill="#8f121f"/><path d="M0 0L50 36 0 62z" fill="url(#gl)"/><path d="M100 0L50 36 100 62z" fill="url(#gr)"/><path d="M0 62L50 39.5 100 62z" fill="url(#gb)"/><path class="fs" d="M0 0L50 40 100 0z" fill="rgba(0,0,0,.22)"/><path d="M0 62L50 39.5 100 62" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M0 0L50 36 100 0" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div>
+<div class="seal" aria-hidden="true"><span>N</span></div>
+<button class="hit" id="hit" type="button" aria-label="Ouvrir l’enveloppe"></button>
+<p class="hint"><b class="h1">Touche le sceau doré pour ouvrir</b><small class="h2">🔊 Monte le son</small><b class="h3">Festi Noël · mercredi 23 décembre · 14h00</b></p>
+<div class="actions"><button class="btn" id="save" type="button">Enregistrer</button><button class="btn" id="again" type="button">Refermer</button></div>
+</main>
+<button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Couper le son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path class="on" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+</div>
+<script>
+(function(){
+"use strict";
+var d=document,w=window,root=d.documentElement;
+if(!/\bjs\b/.test(root.className))return;
+var wrap=d.getElementById("wrap"),hit=d.getElementById("hit"),again=d.getElementById("again"),save=d.getElementById("save"),snd=d.getElementById("snd"),poster=d.getElementById("poster");
+var PW=1080,PH=1528,R=PH/PW;
+var RM=!!(w.matchMedia&&w.matchMedia("(prefers-reduced-motion: reduce)").matches);
+var OG=/\bog\b/.test(root.className),TEST=/[?&]test\b/.test(location.search);
+var st=0,busy=false,G={};
+function px(n){return Math.round(n*100)/100+"px";}
+function sv(k,v){wrap.style.setProperty(k,v);}
+function cls(c,on){wrap.classList[on?"add":"remove"](c);}
+
+/* ---------- Géométrie : tout est recalculé selon l'écran ---------- */
+function layout(){
+  var W=wrap.clientWidth,H=wrap.clientHeight;if(!W||!H)return;
+  var act=58,cw=Math.floor(Math.min(W,460,(H-act-4)/R+4)),ch=Math.round((cw-4)*R+4);
+  var x2=(W-cw)/2,y2=Math.max(0,(H-act-ch)/2);
+  var ew=Math.round(Math.max(Math.min(W*.9,OG?440:380,(H-190)/.62),Math.min(W*.9,190))),eh=Math.round(ew*.62);
+  var ex=(W-ew)/2,ey=Math.round((H-eh)/2+Math.min(36,H*.045));
+  var k0=ew*.86/cw,x0=ex+ew*.07,y0=ey+eh*.06,k1=k0*1.03,x1=x0-cw*(k1-k0)/2,y1=Math.max(6,y0-eh*1.02);
+  var D=Math.round(H-ey+40),tfs=Math.max(26,Math.min(OG?52:44,W*.105));
+  G={W:W,H:H,cw:cw,ch:ch,x2:x2,y2:y2,ex:ex,ey:ey,ew:ew,eh:eh};
+  sv("--ex",px(ex));sv("--ey",px(ey));sv("--ew",px(ew));sv("--eh",px(eh));sv("--cw",px(cw));
+  sv("--sz",px(Math.round(Math.min(68,Math.max(46,ew*.17)))));sv("--dot",px(Math.max(7,ew*.03)));
+  sv("--c0","translate("+px(x0)+","+px(y0)+") scale("+k0.toFixed(4)+")");
+  sv("--c1","translate("+px(x1)+","+px(y1)+") scale("+k1.toFixed(4)+")");
+  sv("--c2","translate("+px(x2)+","+px(y2-D)+") scale(1)");
+  sv("--drop",px(D));sv("--tb",px(H-ey+14));sv("--tfs",px(tfs));sv("--hy",px(ey+eh+22));sv("--ay",px(y2+ch+12));
+  cls("notitle",ey<tfs*1.25+18);
+}
+var rz;
+function onResize(){cls("nt",1);layout();clearTimeout(rz);rz=setTimeout(function(){cls("nt",0);},150);}
+
+/* ---------- Son : tout est synthétisé en direct (Web Audio), aucun fichier audio ---------- */
+var AC=w.AudioContext||w.webkitAudioContext,ac=null,A=null,music=null,muted=/\bmuted\b/.test(root.className);
+function midi(n){return 440*Math.pow(2,(n-69)/12);}
+function graph(c){
+  var cp=c.createDynamicsCompressor();cp.threshold.value=-14;cp.knee.value=10;cp.ratio.value=4;cp.attack.value=.003;cp.release.value=.25;
+  var o=c.createGain();o.connect(cp);cp.connect(c.destination);
+  var sr=c.sampleRate,n=Math.floor(sr*1.8),ir=c.createBuffer(2,n,sr),ch,i,k;
+  for(k=0;k<2;k++){ch=ir.getChannelData(k);for(i=0;i<n;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);}
+  var cv=c.createConvolver();cv.buffer=ir;var rv=c.createGain();rv.gain.value=.55;rv.connect(cv);cv.connect(o);
+  var m=Math.floor(sr*1.2),nb=c.createBuffer(1,m,sr),nd=nb.getChannelData(0);for(i=0;i<m;i++)nd[i]=Math.random()*2-1;
+  return {c:c,o:o,rv:rv,nb:nb};
+}
+function env(g,t,a,p,dur){var v=g.gain;v.setValueAtTime(.0001,t);v.exponentialRampToValueAtTime(p,t+a);v.exponentialRampToValueAtTime(.0001,t+dur);}
+function osc(A,dst,t,f,p,dur,a){var c=A.c,o=c.createOscillator(),g=c.createGain();o.frequency.value=f;env(g,t,a||.004,p,dur);o.connect(g);g.connect(dst);o.start(t);o.stop(t+dur+.05);}
+function voice(A,dst,send){var v=A.c.createGain();v.connect(dst);if(send){var s=A.c.createGain();s.gain.value=send;v.connect(s);s.connect(A.rv);}return v;}
+function bell(A,dst,t,f,p,dur,send){var v=voice(A,dst,send);osc(A,v,t,f,p,dur);osc(A,v,t,f*2.756,p*.32,dur*.38);osc(A,v,t,f*5.404,p*.11,dur*.16);}
+function tine(A,dst,t,f,p,dur){var v=voice(A,dst,.4);osc(A,v,t,f,p,dur,.003);osc(A,v,t,f*2,p*.22,dur*.45,.003);osc(A,v,t,f*3,p*.06,dur*.25,.003);osc(A,v,t,f*6.27,p*.07,.08,.001);}
+function hiss(A,dst,t,dur,type,f0,f1,q,p,a){var c=A.c,s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=A.nb;s.loop=true;fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(f1,t+dur);env(g,t,a,p,dur);s.connect(fl);fl.connect(g);g.connect(dst);s.start(t,Math.random()*.8);s.stop(t+dur+.05);}
+function thump(A,dst,t,f0,f1,p,dur){var c=A.c,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);env(g,t,.004,p,dur);o.connect(g);g.connect(dst);o.start(t);o.stop(t+dur+.05);}
+
+/* Boîte à musique : refrain de Jingle Bells (J. Pierpont, 1857, domaine public), 8 mesures en do majeur. */
+var BEAT=60/168;
+var MEL=[[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],
+         [77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[79,1],[79,1],[77,1],[74,1],[72,4]];
+var ACC=[[60,[64,67]],[55,[64,67]],[60,[64,67]],[55,[64,67]],[60,[64,67]],[55,[64,67]],[60,[64,67]],[55,[64,67]],
+         [65,[69,72]],[60,[69,72]],[65,[69,72]],[60,[64,67]],[67,[71,74]],[62,[71,77]]];
+var FIN=[60,64,67];
+function jingle(A,T0,all){
+  var c=A.c,bus=c.createGain(),ev=[],t=0,i,j;bus.connect(A.o);
+  for(i=0;i<MEL.length;i++){ev.push([T0+t*BEAT,MEL[i][0],0,MEL[i][1]]);t+=MEL[i][1];}
+  for(i=0;i<ACC.length;i++){var tb=T0+i*2*BEAT;ev.push([tb,ACC[i][0],1]);for(j=0;j<ACC[i][1].length;j++)ev.push([tb+BEAT,ACC[i][1][j],2]);}
+  for(i=0;i<FIN.length;i++)ev.push([T0+28*BEAT,FIN[i],3]);
+  ev.push([T0+28*BEAT+.05,96,4]);
+  ev.sort(function(a,b){return a[0]-b[0];});
+  var M={bus:bus,stop:false,i:0,tid:0};
+  function play(e){var f=midi(e[1]);
+    if(e[2]===0)tine(A,bus,e[0],f,.17,e[3]>=2?1.9:1.15);
+    else if(e[2]===1)tine(A,bus,e[0],f,.075,.9);
+    else if(e[2]===2)tine(A,bus,e[0],f,.045,.6);
+    else if(e[2]===3)tine(A,bus,e[0],f,.07,2.8);
+    else bell(A,bus,e[0],f,.05,2.2,.6);}
+  function pump(){if(M.stop)return;var lim=c.currentTime+1.2;while(M.i<ev.length&&ev[M.i][0]<lim)play(ev[M.i++]);if(M.i<ev.length)M.tid=setTimeout(pump,250);}
+  if(all){for(i=0;i<ev.length;i++)play(ev[i]);M.i=ev.length;}else pump();
+  return M;
+}
+function sfxOpen(A,t0,all){
+  var o=A.o,i,pen=[84,86,88,91,93,96,98,100],arp=[84,88,91,96,100];
+  hiss(A,o,t0,.09,"highpass",2600,1800,.7,.5,.002);      /* le sceau craque */
+  thump(A,o,t0,210,75,.4,.18);
+  hiss(A,o,t0+.07,.55,"bandpass",1100,3600,.8,.15,.2);   /* le rabat s'ouvre */
+  hiss(A,o,t0+.64,.8,"bandpass",800,2400,.6,.11,.35);    /* la carte glisse */
+  for(i=0;i<7;i++)bell(A,o,t0+1.5+Math.random()*.8,midi(pen[(Math.random()*pen.length)|0]),.03+Math.random()*.025,1.3,.6);
+  for(i=0;i<arp.length;i++)bell(A,o,t0+1.95+i*.075,midi(arp[i]),.1-i*.011,2.2,.55);
+  return jingle(A,t0+2.95,all);
+}
+function sfxClose(A,t0){
+  var o=A.o;
+  hiss(A,o,t0,.6,"bandpass",3000,900,.7,.11,.15);
+  hiss(A,o,t0+.78,.6,"bandpass",2200,700,.6,.09,.2);
+  thump(A,o,t0+2.12,170,70,.28,.14);
+  hiss(A,o,t0+2.12,.05,"highpass",2200,1600,.7,.16,.002);
+}
+function audio(){
+  if(!AC)return null;
+  if(!A){
+    try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
+    try{ac=new AC();A=graph(ac);}catch(e){AC=null;return null;}
+    A.o.gain.value=muted?0:1;
+  }
+  try{if(ac.state!=="running"&&ac.resume){var p=ac.resume();if(p&&p.catch)p.catch(function(){});}}catch(e){}
+  try{var b=ac.createBuffer(1,1,22050),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(0);}catch(e){}
+  return A;
+}
+function stopMusic(){if(!music)return;music.stop=true;clearTimeout(music.tid);try{music.bus.gain.setTargetAtTime(0,ac.currentTime,.08);}catch(e){}music=null;}
+function toggle(){
+  muted=!muted;root.classList[muted?"add":"remove"]("muted");
+  snd.setAttribute("aria-pressed",muted?"true":"false");snd.setAttribute("aria-label",muted?"Activer le son":"Couper le son");
+  if(A){try{A.o.gain.setTargetAtTime(muted?0:1,ac.currentTime,.03);}catch(e){}}
+  try{localStorage.setItem("fn-muted",muted?"1":"0");}catch(e){}
+}
+
+/* ---------- Séquence d'ouverture / fermeture ---------- */
+function open(){
+  if(st||busy)return;busy=true;st=1;
+  var a=audio();if(a){try{stopMusic();music=sfxOpen(a,ac.currentTime+.05,false);}catch(e){}}
+  cls("s1",1);sparkSeal();
+  var t=RM?[30,60,500]:[620,1450,2480];
+  setTimeout(function(){cls("s2",1);},t[0]);
+  setTimeout(function(){cls("s3",1);},t[1]);
+  setTimeout(function(){cls("done",1);burst();busy=false;},t[2]);
+}
+function close(){
+  if(!st||busy)return;busy=true;
+  stopMusic();var a=audio();if(a){try{sfxClose(a,ac.currentTime+.03);}catch(e){}}
+  cls("done",0);cls("closing",1);cls("s3",0);
+  var t=RM?[30,60,400]:[750,1500,2250];
+  setTimeout(function(){cls("s2",0);},t[0]);
+  setTimeout(function(){cls("s1",0);},t[1]);
+  setTimeout(function(){cls("closing",0);st=0;busy=false;},t[2]);
+}
+
+/* ---------- Affiche : les bandes sont recollées en une seule image (appui long = image complète) ---------- */
+var full=null;
+function compose(cb){
+  if(full){if(cb)cb(full);return;}
+  var imgs=poster.getElementsByTagName("img"),i;
+  function fail(){if(cb)cb(null);}
+  if(!imgs.length||!w.URL||!URL.createObjectURL)return fail();
+  try{
+    var cv=d.createElement("canvas");cv.width=PW;cv.height=PH;var x=cv.getContext("2d");
+    if(!x||!cv.toBlob)return fail();
+    for(i=0;i<imgs.length;i++){if(!imgs[i].complete||!imgs[i].naturalWidth)return fail();x.drawImage(imgs[i],0,+(imgs[i].getAttribute("data-y")||0));}
+    cv.toBlob(function(b){
+      if(!b)return fail();
+      var u=URL.createObjectURL(b),im=new Image();im.width=PW;im.height=PH;im.alt="";
+      var done=false,swap=function(){if(done)return;done=true;if(imgs.length>1){poster.innerHTML="";poster.appendChild(im);}full=u;if(cb)cb(u);};
+      im.onload=swap;im.src=u;if(im.decode)im.decode().then(swap,function(){});
+    },"image/jpeg",.92);
+  }catch(e){fail();}
+}
+function download(){
+  compose(function(u){
+    var src=u||((poster.getElementsByTagName("img")[0]||{}).src);if(!src)return;
+    var a=d.createElement("a");a.href=src;a.download="Festi-Noel-invitation.jpg";
+    d.body.appendChild(a);a.click();setTimeout(function(){if(a.parentNode)a.parentNode.removeChild(a);},800);
+  });
+}
+
+/* ---------- Décor ---------- */
+function snow(){
+  if(RM)return;var box=d.getElementById("snow"),n=Math.round(Math.min(34,Math.max(16,w.innerWidth/18))),i,f,s;
+  for(i=0;i<n;i++){f=d.createElement("i");f.className="flake";s=2+Math.random()*3.5;
+    f.style.cssText="left:"+(Math.random()*100).toFixed(2)+"%;width:"+s.toFixed(1)+"px;height:"+s.toFixed(1)+"px;opacity:"+(.3+Math.random()*.55).toFixed(2)+";animation-duration:"+(7+Math.random()*9).toFixed(1)+"s;animation-delay:-"+(Math.random()*16).toFixed(1)+"s;--dx:"+(Math.random()*70-35).toFixed(0)+"px";
+    box.appendChild(f);}
+}
+function fx(x0,y0,x1,y1,s,dur){
+  var e=d.createElement("i");e.className="sp";
+  e.style.cssText="--x0:"+px(x0)+";--y0:"+px(y0)+";--x1:"+px(x1)+";--y1:"+px(y1)+";--s:"+px(s)+";--d:"+dur.toFixed(2)+"s";
+  wrap.appendChild(e);setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},dur*1000+150);
+}
+function sparkSeal(){var cx=G.ex+G.ew/2,cy=G.ey+G.eh*.6,i,a,r;for(i=0;i<18;i++){a=Math.PI*2*i/18+Math.random()*.3;r=55+Math.random()*55;fx(cx,cy,cx+Math.cos(a)*r,cy+Math.sin(a)*r,4+Math.random()*4,.8+Math.random()*.3);}}
+function burst(){
+  var c=G,P=2*(c.cw+c.ch),mx=c.x2+c.cw/2,my=c.y2+c.ch/2,i,t,x,y,dx,dy,L,r;
+  for(i=0;i<30;i++){t=Math.random()*P;
+    if(t<c.cw){x=c.x2+t;y=c.y2;}else if(t<c.cw+c.ch){x=c.x2+c.cw;y=c.y2+t-c.cw;}else if(t<2*c.cw+c.ch){x=c.x2+t-c.cw-c.ch;y=c.y2+c.ch;}else{x=c.x2;y=c.y2+t-2*c.cw-c.ch;}
+    dx=x-mx;dy=y-my;L=Math.sqrt(dx*dx+dy*dy)||1;r=22+Math.random()*44;fx(x,y,x+dx/L*r,y+dy/L*r,3+Math.random()*4,.9+Math.random()*.5);}
+}
+
+/* ---------- Démarrage ---------- */
+layout();snow();
+if(muted){snd.setAttribute("aria-pressed","true");snd.setAttribute("aria-label","Activer le son");}
+hit.addEventListener("click",open);again.addEventListener("click",close);save.addEventListener("click",download);snd.addEventListener("click",toggle);
+w.addEventListener("resize",onResize);w.addEventListener("orientationchange",onResize);
+d.addEventListener("visibilitychange",function(){if(!ac)return;try{if(d.hidden){if(ac.suspend)ac.suspend();}else if(st&&ac.resume){var p=ac.resume();if(p&&p.catch)p.catch(function(){});}}catch(e){}});
+if(d.readyState==="complete")setTimeout(compose,300);else w.addEventListener("load",function(){setTimeout(compose,300);});
+if(TEST)w.__fnRender=function(sec){
+  var O=w.OfflineAudioContext||w.webkitOfflineAudioContext,sr=44100,oc=new O(2,Math.floor(sr*sec),sr),B=graph(oc);
+  sfxOpen(B,.05,true);
+  return oc.startRendering().then(function(buf){
+    var L=buf.getChannelData(0),Rt=buf.getChannelData(1),peak=0,nan=0,rms=[],s=0,n=0,i,v,pcm=new Int16Array(L.length*2);
+    for(i=0;i<L.length;i++){v=Math.max(Math.abs(L[i]),Math.abs(Rt[i]));if(v!==v)nan++;else if(v>peak)peak=v;s+=L[i]*L[i];n++;if(n===sr){rms.push(Math.round(Math.sqrt(s/n)*1000)/1000);s=0;n=0;}
+      pcm[2*i]=Math.max(-32768,Math.min(32767,Math.round(L[i]*32767)));pcm[2*i+1]=Math.max(-32768,Math.min(32767,Math.round(Rt[i]*32767)));}
+    var bin="",u8=new Uint8Array(pcm.buffer);for(i=0;i<u8.length;i+=8192)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));
+    return {peak:peak,nan:nan,rms:rms,pcm:btoa(bin)};
+  });
+};
+})();
+</script>
+</body>
+</html>
